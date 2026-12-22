@@ -1,0 +1,43 @@
+enable
+configure terminal
+hostname SW_ADMINISTRACION_GRUPO4
+no ip domain-lookup
+vlan 10
+ name ADMINISTRACION
+vlan 20
+ name CONTABILIDAD
+vlan 30
+ name RECURSOS_HUMANOS
+vlan 40
+ name INFORMATICA
+exit
+interface range fa0/1 - 8
+ description PCs Administracion
+ switchport mode access
+ switchport access vlan 10
+ no shutdown
+exit
+interface gi0/1
+ description TRUNK a SW_CORE_GRUPO4
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40
+ no shutdown
+exit
+! Port Security: una sola MAC por puerto
+interface range fa0/1 - 8
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+exit
+! Puertos sin uso
+interface range fa0/9 - 24
+ description PUERTO NO UTILIZADO
+ shutdown
+exit
+interface gi0/2
+ description PUERTO NO UTILIZADO
+ shutdown
+exit
+end
+write memory

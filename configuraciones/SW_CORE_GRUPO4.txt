@@ -1,0 +1,36 @@
+enable
+configure terminal
+hostname SW_CORE_GRUPO4
+no ip domain-lookup
+vlan 10
+ name ADMINISTRACION
+vlan 20
+ name CONTABILIDAD
+vlan 30
+ name RECURSOS_HUMANOS
+vlan 40
+ name INFORMATICA
+exit
+interface range fa0/1 - 4
+ description TRUNK a switches de acceso
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40
+ no shutdown
+exit
+interface gi0/1
+ description TRUNK a R1_GRUPO4 Router-on-a-Stick
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40
+ no shutdown
+exit
+! Puertos sin uso
+interface range fa0/5 - 24
+ description PUERTO NO UTILIZADO
+ shutdown
+exit
+interface gi0/2
+ description PUERTO NO UTILIZADO
+ shutdown
+exit
+end
+write memory
